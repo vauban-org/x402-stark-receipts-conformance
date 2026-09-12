@@ -1,0 +1,23 @@
+{
+ "name": "external-ledger-head-projection-pass",
+ "spec": "external-ledger-projection-tamga-v1",
+ "expected_result": "PASS",
+ "projection": {
+  "external_ledger": "tamga",
+  "chain_head_digest": "437a41bfb5a183024fd20fbd2a1bfc99bc588e669d465ce0955b3d857a7ae80f",
+  "digest_family": "sha256-64hex (not felt-abbreviated; leading zeros preserved)",
+  "leaf_encoding": "keccak256(keccak256(bytes32(digest))) \u2014 same scheme as the epoch batches (@openzeppelin/merkle-tree, sort_leaves=true, sorted_pairs=true)",
+  "host_batch": {
+   "source": "Apodix epoch-10 manifest, 57 facts, root 0x997c497ef5fe81b98290e990cd8f62e674bd55db8ab3c3ea85d3931b1e6ff71d (Sepolia L1 block 11672468)",
+   "fact_replaced_position": 55,
+   "replaced_fact_felt": "0x2362521254a8ca4f75097267655f6aeb8524217a25c261f60538edc367136e2"
+  },
+  "expected_batch_root_with_external_leaf": "0xdc3da524fefb3f20a99361aece82da5427fb849205bb97d267a496bce9cc7cb0",
+  "recomputation_procedure": "re-encode the host batch leaves with the leaf scheme above (felt252 notation: leading zeros NOT written \u2014 int(s,16).to_bytes(32,'big')), replace the fact at fact_replaced_position with leaf(chain_head_digest), fold sorted pairs to the root; the result equals expected_batch_root_with_external_leaf"
+ },
+ "notes": "Composition vector per x402 #2887: a hash-chained ledger head and a claim digest are both digests and compose as batch leaves. Boundary (presentation-only): this root does NOT assert the origin registry's validity \u2014 root recompute of the host registry belongs to the host's contract; the projection proves shape compatibility and verifiable composition, nothing more.",
+ "provenance": {
+  "generator": "tamga-protocol tests/vectors/anchor-v0-design/composition_vector.py at tag v0.2.2 (AT-022, suite control 46)",
+  "evidence": ".evidence/APODIX-EPOCH-10/2026-09-10/ (committed in goun7/tamga-protocol)"
+ }
+}
