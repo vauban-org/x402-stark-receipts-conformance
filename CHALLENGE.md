@@ -119,10 +119,10 @@ attests one receipt hash and your file hashes to another:
 
 `Valid` on a receipt we did not prove is a win.
 
-## Challenge 3 ; the live game (a fresh target every day)
+## Challenge 3 ; the live game
 
 The claim above is one payment, frozen in 2026. Since 2026-09-01 the same claim
-is made LIVE, on demand, by anyone: https://demo.pay.vauban.tech/shielded lets
+is made LIVE, on demand, by anyone: https://demo.pay.vauban.tech/ lets
 you pick a number (1-999999). Our pool settles exactly
 `10000000000000 + your number` wei on Starknet Sepolia, and the page hands you
 the transaction hash, the block, and the same scan as Challenge 1,
