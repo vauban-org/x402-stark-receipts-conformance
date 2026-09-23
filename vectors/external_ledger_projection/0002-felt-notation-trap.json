@@ -1,0 +1,18 @@
+{
+ "name": "external-ledger-felt-notation-trap",
+ "spec": "external-ledger-projection-tamga-v1",
+ "expected_result": "FAIL",
+ "preimage": {
+  "full_digest_hex": "02362521254a8ca4f75097267655f6aeb8524217a25c261f60538edc367136e2",
+  "felt_abbreviated_hex": "2362521254a8ca4f75097267655f6aeb8524217a25c261f60538edc367136e2",
+  "explanation": "felt252 notation omits leading zeros: the 64-hex digest 0x0236\u202636e2 is stored as 2362\u202636e2 (63 hex chars). THREE implementer paths: (1) integer-decode int(s,16).to_bytes(32,'big') \u2014 CORRECT, recovers the identical leaf; (2) raw bytes.fromhex \u2014 CRASHES (odd hex length, 31.5 bytes); (3) pad-the-string paths \u2014 left-pad (zfill) happens to recover the right integer, but RIGHT-pad ('2362\u202636e2'+'0') builds a DIFFERENT digest whose leaf is NOT a batch member, so a membership check silently fails and a valid inclusion proof gets rejected. Notation is load-bearing even for digests.",
+  "leaf_integer_decode": "0xc6c8e3b3edb077d7c9e62aa8e35beea0ed5d3a602f39edfb33b040910c1719dd",
+  "leaf_left_pad_zfill": "0xc6c8e3b3edb077d7c9e62aa8e35beea0ed5d3a602f39edfb33b040910c1719dd",
+  "leaf_right_pad_trap": "0x409dbca4238611becf4a9b6cb483094f0e6b9b8c02357b011b0c8af8d0438997",
+  "right_pad_leaf_is_batch_member": false
+ },
+ "baseline_root": "0x997c497ef5fe81b98290e990cd8f62e674bd55db8ab3c3ea85d3931b1e6ff71d",
+ "expected_divergent_root": null,
+ "expected_result_detail": "membership must integer-decode; pad-side divergence yields a non-member leaf (silent inclusion-proof rejection)",
+ "notes": "Honest finding from building the projection vector (recorded in AT-022): a first draft string-compared leaves[55] against the fact hash and FAILED \u2014 the manifest stores felt-abbreviated form. This vector pins the trap for every implementer that joins digest-notated batches with raw-bytes encoders."
+}
