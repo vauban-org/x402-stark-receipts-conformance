@@ -90,11 +90,11 @@ demo proof and receipt inside it — nothing of ours you have to trust beyond a
 reproducible build. First, watch it accept the genuine pair:
 
 ```bash
-IMG=ghcr.io/vauban-org/zkpay-stark-verify:0.1.1
+IMG=ghcr.io/vauban-org/zkpay-stark-verify:0.1.4@sha256:c6c773ab60f01c643f75f40d51c922ceb71b454d69c6dae4c22779bc1ad18f6a
 docker run --rm $IMG \
   --proof /demo/payment_proof.json \
   --receipt /demo/canonical_receipt.json
-# {"proof_hash":"5337c1a5…","status":"Valid","verify_ms":42}
+# {"proof_hash":"5337c1a5…","status":"Valid",…}
 ```
 
 Now break it. Copy the receipt out, change one field — the amount, the
